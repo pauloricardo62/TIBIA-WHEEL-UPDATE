@@ -1,0 +1,62 @@
+<!--
+  This file is part of Tibia Wheel.
+  Copyright (c) 2022 Maciej Sopyło
+  
+  Tibia Wheel is free software: you can redistribute it and/or modify  
+  it under the terms of the GNU General Public License as published by  
+  the Free Software Foundation, version 3.
+
+  Tibia Wheel is distributed in the hope that it will be useful, but 
+  WITHOUT ANY WARRANTY; without even the implied warranty of 
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU 
+  General Public License for more details.
+
+  You should have received a copy of the GNU General Public License 
+  along with this program. If not, see <http://www.gnu.org/licenses/>.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tibia Wheel of Destiny planner</title>
+
+  <style>
+    body {
+      background: url(assets/background.png?as=webp);
+      font-family: monospace;
+      color: lightgray;
+      margin: 0;
+      padding: 0;
+    }
+
+    button {
+      color: lightgray;
+      border: 1px solid;
+      border-image: url(./assets/button-9grid-idle.png?as=webp);
+      border-image-slice: 1 fill;
+      font-family: monospace;
+      
+      &:active {
+        border-image: url(./assets/button-9grid-pressed.png?as=webp);
+        border-image-slice: 1 fill;
+      }
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./src/index.tsx"></script>
+</body>
+</html>
