@@ -70,7 +70,7 @@ export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => 
   const [ selectedPerk, selectPerk ] = useState<Context['selectedPerk']>(null);
 
   const pointsMax = level - 50;
-  const pointsLeft = pointsMax - sum(Object.values(perks));
+  const pointsLeft = Math.max(0, pointsMax - sum(Object.values(perks)));
   const revelation = new Array(4).fill(0).map((_, i) => levelForRevelation(perks, i));
 
   useEffect(() => {
@@ -114,7 +114,7 @@ export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => 
 
         return {
           ...currentPerks,
-          [id]: Math.max(0, Math.min(maxPoints, value)),
+          [id]: Math.max(0, Math.min(maxPoints, value, pointsLeft)),
         }
       });
     },
