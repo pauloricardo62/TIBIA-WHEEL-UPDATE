@@ -5,3 +5,4 @@ dist
 assets/*
 !assets/.gitkeep
 .vercel
+.vscode
