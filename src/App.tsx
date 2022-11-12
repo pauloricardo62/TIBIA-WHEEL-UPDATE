@@ -15,7 +15,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { CharacterSearch } from './components/CharacterSearch';
 import { RootContextProvider } from './context';
 import { Wheel } from './components/Wheel';
@@ -23,7 +23,6 @@ import { Wheel } from './components/Wheel';
 import { VocationSelector } from './components/VocationSelector';
 import { Summary } from './components/Summary';
 import { Widget } from './components/Widget';
-import { calcPadding } from './utils';
 
 export const App: React.FC = () => {
   return <>
