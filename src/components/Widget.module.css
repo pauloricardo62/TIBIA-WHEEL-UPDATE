@@ -15,21 +15,23 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import React from 'react';
+ .widget {
+  border-image: url(../../assets/widget-borderimage.png?as=webp);
+  border-image-slice: 15 4 4;
+  border-image-repeat: repeat;
+  border-style: solid;
+  border-width: 4px;
+  border-top-width: 18px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  gap: 0.5rem;
 
-import styles from './PerkIcon.module.css';
-import data from '../data.yaml';
-import { cssVars } from './utils';
-
-interface Props {
-  type: 'dedication' | 'conviction' | 'revelation';
-  icon: number;
+  & > span:first-child {
+    font-size: 0.75rem;
+    margin-top: -1.55rem;
+    margin-left: -0.25rem;
+  }
 }
-
-export const PerkIcon: React.FC<Props> = ({ type, icon }) => {
-  const perk = data[type][icon];
-  return <em
-    className={`${ styles.icon} ${styles[type]}`}
-    style={cssVars({ icon })}
-    title={perk.name}/>;
-};

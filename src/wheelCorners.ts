@@ -36,28 +36,35 @@ import tr3 from '../assets/skillwheel/backdrop_skillwheel_largebonus_front3_TR.p
 import br3 from '../assets/skillwheel/backdrop_skillwheel_largebonus_front3_BR.png?as=webp';
 
 export const corners = {
-  0: {
-    tl: tl0,
-    bl: bl0,
-    tr: tr0,
-    br: br0,
-  },
-  1: {
-    tl: tl1,
-    bl: bl1,
-    tr: tr1,
-    br: br1,
-  },
-  2: {
-    tl: tl2,
-    bl: bl2,
-    tr: tr2,
-    br: br2,
-  },
-  3: {
-    tl: tl3,
-    bl: bl3,
-    tr: tr3,
-    br: br3,
-  },
+  0: [
+    br0,
+    bl0,
+    tl0,
+    tr0,
+  ],
+  1: [
+    br1,
+    bl1,
+    tl1,
+    tr1,
+  ],
+  2: [
+    br2,
+    bl2,
+    tl2,
+    tr2,
+  ],
+  3: [
+    br3,
+    bl3,
+    tl3,
+    tr3,
+  ],
 };
+
+import b0 from '../assets/skillwheel/backdrop_skillwheel_largebonus_light_BR.png?as=webp'
+import b1 from '../assets/skillwheel/backdrop_skillwheel_largebonus_light_BL.png?as=webp'
+import b2 from '../assets/skillwheel/backdrop_skillwheel_largebonus_light_TL.png?as=webp'
+import b3 from '../assets/skillwheel/backdrop_skillwheel_largebonus_light_TR.png?as=webp'
+
+export const balls = [ b0, b1, b2, b3 ];

@@ -13,84 +13,6 @@
 # You should have received a copy of the GNU General Public License 
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-positions:
-  - x: 281
-    y: 281
-  - x: 241
-    y: 281
-  - x: 241
-    y: 241
-  - x: 281
-    y: 241
-
-  - x: 333
-    y: 291
-  - x: 291
-    y: 333
-  - x: 231
-    y: 333
-  - x: 189
-    y: 291
-  - x: 189
-    y: 231
-  - x: 231
-    y: 189
-  - x: 291
-    y: 189
-  - x: 333
-    y: 231
-
-  - x: 387
-    y: 295
-  - x: 353
-    y: 353
-  - x: 295
-    y: 387
-  - x: 227
-    y: 387
-  - x: 169
-    y: 353
-  - x: 135
-    y: 295
-  - x: 135
-    y: 227
-  - x: 169
-    y: 169
-  - x: 227
-    y: 135
-  - x: 295
-    y: 135
-  - x: 353
-    y: 169
-  - x: 387
-    y: 227
-
-  - x: 419
-    y: 352
-  - x: 352
-    y: 419
-  - x: 170
-    y: 419
-  - x: 103
-    y: 352
-  - x: 103
-    y: 170
-  - x: 170
-    y: 103
-  - x: 352
-    y: 103
-  - x: 419
-    y: 170
-
-  - x: 426
-    y: 426
-  - x: 96
-    y: 426
-  - x: 96
-    y: 96
-  - x: 426
-    y: 96
-
 dedication:
   - name: hp
     icon: 0
@@ -110,7 +32,7 @@ dedication:
       sorcerer: [ 6 ]
   - name: hp_mana
     icon: 2
-    template: +%1 HP\n+%1 MP
+    template: +%1/+%2 HP/MP
     effect:
       knight: [ 3, 1]
       paladin: [ 2, 3 ]

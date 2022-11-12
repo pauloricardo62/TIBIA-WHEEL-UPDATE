@@ -31,6 +31,16 @@ export function sum(arr: number[]): number {
   return arr.reduce((sum, value) => sum + value, 0);
 }
 
+export function addInObject<T extends string | number | symbol>(
+  obj: Record<T, number>, key: T, value: number,
+) {
+  if (!obj[key]) {
+    obj[key] = value;
+  } else {
+    obj[key] += value;
+  }
+}
+
 export function iconPointsRequirement(index: number): number {
   const circle = iconCircle(index);
   return sum(data.pointsPerCircle.slice(0, circle));
@@ -45,7 +55,7 @@ export function iconSection(index: number): number {
 
 type Perks = Record<number, number>;
 
-function iconIndexInCircle(index: number): number {
+export function iconIndexInCircle(index: number): number {
   const circle = iconCircle(index);
   const previous = sum(data.slicesPerCircle.slice(0, circle));
   return index - previous;
@@ -113,7 +123,7 @@ export function sectionSum(perks: Perks, section: number): number {
   );
 }
 
-export function canReducePerk(perks: Perks, index: number, amount: number): boolean {
+export function canReducePerk(perks: Perks, index: number): boolean {
   for (let k in perks) {
     const neighbours = perkNeighbours(perks, +k).filter((idx) => {
       const circle = iconCircle(idx);
@@ -180,7 +190,7 @@ export function contextToBinary(context: DataContext) {
   Object.entries(context.perks).forEach(([ k, v ]) => {
     byteView[3 + +k] = v;
   });
-  
+
   const output = pako.deflateRaw(byteView);
   
   return base64js.fromByteArray(output);
@@ -221,4 +231,32 @@ export function progressForRevelation(perks: Perks, section: number) {
   }
 
   return (sum - lastThreshold) / (nextThreshold - lastThreshold);
+}
+
+export function deg2rad(degrees: number) {
+  return degrees * Math.PI / 180;
+}
+
+export function rotate(x: number, y: number, radians: number) {
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+  return [
+    cos * x + sin * y,
+    cos * y - sin * x,
+  ];
+}
+
+export function createSVGArc(radius: number, width: number, segment: number): string {
+  const r2 = radius + width;
+  const [ xInner, yInner ] = rotate(radius, 0, segment);
+  const [ xOuter, yOuter ] = rotate(r2, 0, segment);
+  const big = segment > Math.PI;
+
+  return [
+    `M${radius} 0`,
+    `L${r2} 0`,
+    `A${r2} ${r2}, 0, ${big ? 1 : 0}, 0, ${xOuter}, ${yOuter}`,
+    `L${xInner} ${yInner}`,
+    `A${radius} ${radius}, 0, ${big ? 1 : 0}, 1, ${radius}, 0`,
+  ].join('');
 }

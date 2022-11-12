@@ -16,7 +16,7 @@
  */
 
 import React, { FormEvent, useContext, useState } from 'react';
-import { RootContext } from './Context';
+import { RootContext } from '../context';
 
 const VOCATION_MAP: Record<string, Vocation> = {
   'Elite Knight': 'knight',

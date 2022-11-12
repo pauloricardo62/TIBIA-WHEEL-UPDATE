@@ -15,21 +15,18 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-.icon {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position-x: calc(var(--icon) * -16px);
+import React from 'react';
+import classNames from 'classnames';
 
-  &.dedication {
-    background-image: url(../assets/skillwheel/icons-skillwheel-smallperks.png?as=webp);
-  }
-  &.conviction {
-    background-image: url(../assets/skillwheel/icons-skillwheel-mediumperks.png?as=webp);
-  }
-  &.revelation {
-    background-image: url(../assets/skillwheel/icons-skillwheel-largeperks.png?as=webp);
-  }
+import styles from './Widget.module.css';
+
+interface Props {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const Widget: React.FC<Props> = ({ children, className }) => {
+  return <section className={classNames(styles.widget, className )}>
+    { children }
+  </section>;
 }

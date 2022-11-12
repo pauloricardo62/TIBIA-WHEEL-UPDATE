@@ -6,9 +6,10 @@
 
 This is a small web-app that allows you to plan your Wheel of Destiny setups.
 
-Start by searching for a character, or choosing a vocation and level. After
-that you can click on highlighted icons to add points or remove them with
-right click. Ctrl will add/remove 10 points, Shift will add/remove the full perk if possible.
+Start by searching for a character, or choosing a vocation and level. The interface
+works like in the game - click to select a perk and use buttons
+to add or remove points. Right click on a slice to fill it completely; if it's already
+full or you have no points left it will be cleared instead.
 
 You can share your builds using the URL, which automatically updates
 when you change anything (character name is not saved).
@@ -34,11 +35,11 @@ so it's created by hand.
 - [x] sorcerer data setup
 - [ ] fix sorcerer rotation jump
 - [ ] fix removing points check to disallow "islands"
-- [ ] refactor
+- [x] refactor
 - [ ] add tests
 - [x] add sharing support
 - [ ] group conviction perks
-- [ ] highlight slices and support clicking on slice instead of icon
+- [x] highlight slices and support clicking on slice instead of icon
 - [ ] add pathfinding
 - [ ] improve perk summary UX
 - [ ] mobile?

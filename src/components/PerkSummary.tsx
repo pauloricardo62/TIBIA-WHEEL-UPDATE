@@ -19,32 +19,37 @@ import React from 'react';
 
 import { PerkIcon } from './PerkIcon';
 
-import data from '../data.yaml';
+import data from '../../data.yaml';
 import styles from './PerkSummary.module.css';
-import { fillTemplate, perkIsAmount, perkIsSpecial, perkIsTiered } from './utils';
+import { fillTemplate, perkIsAmount, perkIsSpecial, perkIsTiered } from '../utils';
+import classNames from 'classnames';
 
 interface Props {
   type: 'dedication' | 'conviction' | 'revelation';
   index: number;
   value: any;
+  vocation?: Vocation;
+  as?: React.ElementType;
 }
 
 export const PerkSummary: React.FC<Props> = (props) => {
-  const { type, index } = props;
+  const { type, index, as: Element = 'li' } = props;
 
-  return <li className={`${styles.perk} ${styles[type]}`}>
+  return <Element className={classNames(styles.perk, styles[type])}>
     <PerkIcon type={type} icon={index}/>
     { type === 'dedication' && <DedicationPerkSummary { ...props }/> }
     { type === 'conviction' && <ConvictionPerkSummary { ...props }/> }
     { type === 'revelation' && <RevelationPerkSummary { ...props }/> }
-  </li>;
+  </Element>;
 };
 
-const DedicationPerkSummary: React.FC<Props> = ({ index, value }) => {
+const DedicationPerkSummary: React.FC<Props> = ({ index, value, vocation }) => {
   const perk = data.dedication[index];
+  // shows knight if no vocation specified
+  const effect = Array.isArray(perk.effect) ? perk.effect : perk.effect[vocation ?? 'knight'];
 
   return <>
-    <h2>{ fillTemplate(perk.template, value) }</h2>
+    <h2>{ fillTemplate(perk.template, effect.map((v) => v * value)) }</h2>
   </>;
 };
 
@@ -52,15 +57,15 @@ const ConvictionPerkSummary: React.FC<Props> = ({ index, value }) => {
   const perk = data.conviction[index];
 
   return <>
-    <h2 className={!perkIsAmount(perk) ? styles.special : ''}>
+    <h2 className={classNames(!perkIsAmount(perk) && styles.special)}>
       { perkIsAmount(perk) ? fillTemplate(perk.template, [ perk.amount * value ]) : perk.name }
     </h2>
     { perkIsSpecial(perk) && <pre>
       { fillTemplate(perk.template, perk.params) }
     </pre> }
     { perkIsTiered(perk) && <pre>
-      <span className={`${styles.tier1} ${styles[value >= 1 ? 'active' : 'inactive']}`}>{ perk.t1 }</span>
-      <span className={`${styles.tier2} ${styles[value >= 2 ? 'active' : 'inactive']}`}>{ perk.t2 }</span>
+      <span className={classNames(styles.tier1, value >= 1 && styles.active)}>{ perk.t1 }</span>
+      <span className={classNames(styles.tier2, value === 2 && styles.active)}>{ perk.t2 }</span>
     </pre> }
   </>;
 } ;

@@ -16,7 +16,8 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { binaryToContext, contextToBinary, levelForRevelation, sum } from './utils';
+import { binaryToContext, canReducePerk, contextToBinary, iconCircle, levelForRevelation, perkAvailable, sum } from './utils';
+import data from '../data.yaml';
 
 export interface Context {
   level: number;
@@ -25,11 +26,13 @@ export interface Context {
   revelation: number[];
   pointsMax: number;
   pointsLeft: number;
+  selectedPerk: number | null;
 
   setLevel: (level: number) => void;
   setVocation: (vocation: Vocation) => void;
   setCharacter: (level: number, vocation: Vocation) => void;
   setPerk: (id: number, value: number) => void;
+  selectPerk: (id: number | null) => void;
   reset: () => void;
 }
 
@@ -40,22 +43,31 @@ export const RootContext = React.createContext<Context>({
   revelation: [],
   pointsMax: 0,
   pointsLeft: 0,
+  selectedPerk: null,
 
   setLevel() {},
   setVocation() {},
   setCharacter() {},
   setPerk() {},
+  selectPerk() {},
   reset() {},
 });
 
-export const RootContextProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+interface Props {
+  children: React.ReactNode;
+  onChange?: () => void;
+}
+
+export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => {
   let saved: any = {};
   try {
     saved = binaryToContext(location.hash.slice(1));
   } catch (e) {}
-  const [ level, setLevel ] = useState<number>(saved.level ?? 0);
-  const [ vocation, setVocation ] = useState<Vocation>(saved.vocation ?? 'knight');
-  const [ perks, setPerks ] = useState<Record<number, number>>(saved.perks ?? {});
+
+  const [ level, setLevel ] = useState<Context['level']>(saved.level ?? 0);
+  const [ vocation, setVocation ] = useState<Context['vocation']>(saved.vocation ?? 'knight');
+  const [ perks, setPerks ] = useState<Context['perks']>(saved.perks ?? {});
+  const [ selectedPerk, selectPerk ] = useState<Context['selectedPerk']>(null);
 
   const pointsMax = level - 50;
   const pointsLeft = pointsMax - sum(Object.values(perks));
@@ -72,27 +84,45 @@ export const RootContextProvider: React.FC<{ children: React.ReactNode }> = ({ c
     revelation,
     pointsMax,
     pointsLeft,
+    selectedPerk,
 
     setLevel,
     setVocation(vocation) {
       setVocation(vocation);
       setPerks({});
+      onChange?.();
     },
 
     setCharacter(level, vocation) {
       setLevel(level);
       setVocation(vocation);
       setPerks({});
+      onChange?.();
     },
 
     setPerk(id: number, value: number) {
-      setPerks((currentPerks) => ({
-        ...currentPerks,
-        [id]: value,
-      }));
+      setPerks((currentPerks) => {
+        const current = currentPerks[id];
+        const circle = iconCircle(id);
+        const maxPoints = data.pointsPerCircle[circle];
+
+        if (value < current && !canReducePerk(perks, id) || !perkAvailable(currentPerks, id)) {
+          return currentPerks;
+        }
+
+        onChange?.();
+
+        return {
+          ...currentPerks,
+          [id]: Math.max(0, Math.min(maxPoints, value)),
+        }
+      });
     },
 
+    selectPerk,
+
     reset() {
+      onChange?.();
       setPerks({});
     }
   }}>

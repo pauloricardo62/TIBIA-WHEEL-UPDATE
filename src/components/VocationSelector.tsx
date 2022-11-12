@@ -15,8 +15,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import React, { KeyboardEvent, useContext } from 'react';
-import { RootContext } from './Context';
+import React, { useContext } from 'react';
+import classNames from 'classnames';
+import { RootContext } from '../context';
 
 import styles from './VocationSelector.module.css';
 
@@ -24,10 +25,6 @@ const VOCATIONS: Vocation[] = [ 'knight', 'druid', 'paladin', 'sorcerer' ]
 
 export const VocationSelector: React.FC = () => {
   const { vocation, setVocation, level, setLevel } = useContext(RootContext);
-
-  function active(toCheck: string): string {
-    return vocation === toCheck ? styles.active : '';
-  }
 
   function onLevelChange(e: React.ChangeEvent<HTMLInputElement>) {
     const value = e.target.value;
@@ -44,11 +41,11 @@ export const VocationSelector: React.FC = () => {
 
   return <>
     <div className={styles.vocationSelector}>
-      { VOCATIONS.map((vocation) => <button
-        key={vocation}
-        className={active(vocation)}
-        onClick={() => setVocation(vocation)}>
-          { vocation }
+      { VOCATIONS.map((voc) => <button
+        key={voc}
+        className={classNames(voc === vocation && styles.active)}
+        onClick={() => setVocation(voc)}>
+          { voc }
       </button>) }
     </div>
     <input placeholder="level" value={level || ''} onChange={onLevelChange}/>

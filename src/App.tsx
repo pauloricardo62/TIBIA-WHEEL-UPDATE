@@ -15,38 +15,25 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import React from 'react';
-import { CharacterSearch } from './CharacterSearch';
-import { RootContextProvider } from './Context';
-import { Wheel } from './Wheel';
+import React, { useEffect, useState } from 'react';
+import { CharacterSearch } from './components/CharacterSearch';
+import { RootContextProvider } from './context';
+import { Wheel } from './components/Wheel';
 
-import styles from './App.module.css';
-import { VocationSelector } from './VocationSelector';
-import { Summary } from './Summary';
+import { VocationSelector } from './components/VocationSelector';
+import { Summary } from './components/Summary';
+import { Widget } from './components/Widget';
+import { calcPadding } from './utils';
 
 export const App: React.FC = () => {
-  return <main className={styles.app}>
+  return <>
     <RootContextProvider>
-      <aside>
-        <section>
+      <Wheel/>
+        <Widget>
           <CharacterSearch />
           <VocationSelector />
-        </section>
+        </Widget>
         <Summary />
-      </aside>
-      <Wheel/>
     </RootContextProvider>
-    <footer>
-      <p style={{ color: 'orange' }}>
-        ⚠️ BETA VERSION, DATA BASED ON WIKI, SECOND-HAND TEST SERVER REPORTS, FORUM POSTS AND VIDEOS FROM 11/09/2022 ⚠️
-      </p>
-      <p>
-        This webiste is not affiliated with CipSoft GmbH in any way.
-        All images &copy; CipSoft GmbH.
-      </p>
-      <p>
-        The code is licensed under GPLv3. <a href="https://gitlab.com/klhio/tibia-wheel" target="_blank" rel="nofollow noopener">Git repository with code</a>. Issues/MRs welcome :)
-      </p>
-    </footer>
-  </main>;
+  </>;
 };
