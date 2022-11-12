@@ -260,3 +260,11 @@ export function createSVGArc(radius: number, width: number, segment: number): st
     `A${radius} ${radius}, 0, ${big ? 1 : 0}, 1, ${radius}, 0`,
   ].join('');
 }
+
+export function createEmptyPerks(): Perks {
+  const ret: Perks = {};
+  for (let i = 0; i < 36; i++) {
+    ret[i] = 0;
+  }
+  return ret;
+}

@@ -42,7 +42,7 @@ export const WheelSlice: React.FC<Props> = ({ index }) => {
   const r = iconCircle(index);
   const section = iconSection(index);
   const maxPoints = data.pointsPerCircle[r];
-  const p = (perks[index] ?? 0) / maxPoints;
+  const p = (perks[index]) / maxPoints;
   const indexInCircle = iconIndexInCircle(index);
   const segmentDeg = 360 / data.slicesPerCircle[r];
   const angle = 360 / data.slicesPerCircle[r] * (indexInCircle + 1);
@@ -69,12 +69,12 @@ export const WheelSlice: React.FC<Props> = ({ index }) => {
   function onRightClick(e: React.MouseEvent) {
     e.preventDefault();
 
-    if (perks[index] === maxPoints) {
+    if (perks[index] === maxPoints || pointsLeft === 0) {
       setPerk(index, 0);
       return;
     }
 
-    setPerk(index, pointsLeft);
+    setPerk(index, perks[index] + pointsLeft);
   }
 
   function onClick() {

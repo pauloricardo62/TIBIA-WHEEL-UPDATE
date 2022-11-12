@@ -16,7 +16,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { binaryToContext, canReducePerk, contextToBinary, iconCircle, levelForRevelation, perkAvailable, sum } from './utils';
+import { binaryToContext, canReducePerk, contextToBinary, createEmptyPerks, iconCircle, levelForRevelation, perkAvailable, sum } from './utils';
 import data from '../data.yaml';
 
 export interface Context {
@@ -66,7 +66,7 @@ export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => 
 
   const [ level, setLevel ] = useState<Context['level']>(saved.level ?? 0);
   const [ vocation, setVocation ] = useState<Context['vocation']>(saved.vocation ?? 'knight');
-  const [ perks, setPerks ] = useState<Context['perks']>(saved.perks ?? {});
+  const [ perks, setPerks ] = useState<Context['perks']>(saved.perks ?? createEmptyPerks());
   const [ selectedPerk, selectPerk ] = useState<Context['selectedPerk']>(null);
 
   const pointsMax = level - 50;
@@ -89,14 +89,14 @@ export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => 
     setLevel,
     setVocation(vocation) {
       setVocation(vocation);
-      setPerks({});
+      setPerks(createEmptyPerks());
       onChange?.();
     },
 
     setCharacter(level, vocation) {
       setLevel(level);
       setVocation(vocation);
-      setPerks({});
+      setPerks(createEmptyPerks());
       onChange?.();
     },
 
@@ -110,20 +110,22 @@ export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => 
           return currentPerks;
         }
 
-        onChange?.();
+        const clampedValue = current + Math.min(value - current, pointsLeft);
 
         return {
           ...currentPerks,
-          [id]: Math.max(0, Math.min(maxPoints, value, pointsLeft)),
+          [id]: Math.max(0, Math.min(maxPoints, clampedValue)),
         }
       });
+
+      onChange?.();
     },
 
     selectPerk,
 
     reset() {
+      setPerks(createEmptyPerks());
       onChange?.();
-      setPerks({});
     }
   }}>
     { children }
