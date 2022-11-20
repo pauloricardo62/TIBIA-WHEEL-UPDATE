@@ -24,7 +24,7 @@ import smallIcons from '../../assets/skillwheel/icons-skillwheel-smallperks.png?
 
 import styles from './Wheel.module.css';
 import data from '../../data.yaml';
-import { cssVars, fillTemplate, iconCircle, perkIsAmount, perkIsTiered } from '../utils';
+import { cssVars, iconCircle, perkIsTiered } from '../utils';
 import { WheelSlice } from './WheelSlice';
 import { Widget } from './Widget';
 import { PerkSummary } from './PerkSummary';
@@ -70,7 +70,7 @@ export const Wheel: React.FC = () => {
     style={cssVars({ rotation: `${ROTATIONS[vocation]}deg` })}>
       <svg width="522" height="522" xmlns="http://www.w3.org/2000/svg" fill="transparent">
         <defs>
-          { SLICES.map((i) => <pattern
+          { new Array(data.conviction.length).fill(0).map((_, i) => <pattern
             key={`medium-${i}`}
             id={`medium-${i}`}
             patternUnits="userSpaceOnUse"
@@ -80,10 +80,10 @@ export const Wheel: React.FC = () => {
                 href={mediumIcons}
                 x={i * -30}
                 y="0"
-                width="1080"
+                width={30 * data.conviction.length}
                 height="30"/>
           </pattern>) }
-          { new Array(8).fill(0).map((_, i) => <pattern
+          { new Array(data.dedication.length).fill(0).map((_, i) => <pattern
             key={`small-${i}`}
             id={`small-${i}`}
             patternUnits="userSpaceOnUse"
@@ -93,10 +93,10 @@ export const Wheel: React.FC = () => {
                 href={smallIcons}
                 x={i * -16}
                 y="0"
-                width="128"
+                width={16 * data.dedication.length}
                 height="16"/>
           </pattern>) }
-          { new Array(13).fill(0).map((_, i) => <pattern
+          { new Array(data.revelation.length).fill(0).map((_, i) => <pattern
             key={`large-${i}`}
             id={`large-${i}`}
             patternUnits="userSpaceOnUse"
@@ -106,7 +106,7 @@ export const Wheel: React.FC = () => {
                 href={largeIcons}
                 x={i * -34}
                 y="0"
-                width="442"
+                width={34 * data.revelation.length}
                 height="34"/>
           </pattern>) }
         </defs>
