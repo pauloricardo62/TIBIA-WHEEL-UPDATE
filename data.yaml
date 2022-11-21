@@ -62,6 +62,10 @@ dedication:
     icon: 7
     template: -%1s familiar cooldown
     effect: [ 1 ]
+  - name: mitigation
+    icon: 8
+    template: +%1% mitigation multiplier
+    effect: [ 0.03 ]
 
 conviction:
   - name: Fire Resistance
@@ -89,26 +93,27 @@ conviction:
     template: +%1 sword/axe/club fighting
     amount: 1
   - name: Battle Instinct
-    template: "Gain +%1 shielding and +%2 sword/axe/club fighting when %3 creatures are on adjacent squares.\nFor each additional creature, you get +%1 shielding and +%2 sword/axe/club fighting more."
-    params: [ 8, 1, 5 ]
+    template: "Gain +%1 shielding and +%2 sword/axe/club fighting when %3 creatures are on adjacent squares.\nFor each additional creature (up to %4), you get +%1 shielding and +%2 sword/axe/club fighting more."
+    params: [ 8, 1, 5, 8 ]
   - name: Battle Healing
     template: "For each creature challenged, you will heal yourself for a small amount.\nThis amount doubles if you have less than %1% of your hit points."
     params: [ 30 ]
+
   - name: Augumented Fierce Berserk
-    t1: -14 mana cost
+    t1: -30 mana cost
     t2: increased damage
   - name: Augumented Intense Wound Cleansing
     t1: increased healing
-    t2: "-150s cooldown"
-  - name: Augumented Chivalrous Challenge
-    t1: -4 mana cost
-    t2: jumps to +1 target
+    t2: "-300s cooldown"
+  - name: Augumented Front Sweep
+    t1: +5% life leech
+    t2: increased damage
   - name: Augumented Groundshaker
     t1: increased damage
     t2: "-2s cooldown"
-  - name: Augumented Annihilation
-    t1: -6s cooldown
-    t2: increased damage #14
+  - name: Augumented Chivalrous Challenge
+    t1: -20 mana cost
+    t2: jumps to 1 additional target
   - name: Distance Fighting
     template: +%1 distance fighting
     amount: 1
@@ -119,31 +124,32 @@ conviction:
     template: "Gain +%1 distance fighting while no monster is within 1 square. Otherwise gain +%2 holy and +%2 healing magic level."
     params: [ 3, 3 ]
   - name: Augumented Divine Caldera
-    t1: -8 mana cost
+    t1: -20 mana cost
     t2: increased damage
-  - name: Augumented Swiftfoot
-    t1: -8s secondary group cooldown
-    t2: -6s cooldown
+  - name: Augumented Swift Foot
+    t1: -8s secondary group cooldown, can attack and use spells but with 50% less damage
+    t2: -6s cooldown, damage dealt is no longer reduced
+
   - name: Augumented Divine Dazzle
     t1: jumps to +1 target
-    t2: +4s duration
+    t2: +4s duration, -4s cooldown
   - name: Augumented Strong Ethereal Spear
     t1: -2s cooldown
-    t2: heavily increased damage
-  - name: Augumented Sharpshooter #22
+    t2: increased damage
+  - name: Augumented Sharpshooter
     t1: enables casting of support spells and -8s secondary group cooldown
-    t2: -6s cooldown
-  - name: Beam Mastery
-    template: "For each target hit by a beam spell, the cooldown of all other spells is reduced by %1 sec. (up to a maximum of %2 seconds) and the damage of beam spells is increased by %3% (up to a maximum of %4%)."
-    params: [ 1, 3, 10, 30 ]
+    t2: -6s cooldown, distance skill increased to 45%
+  - name: Focus Mastery
+    template: "Increases the damage of your next damage spell by %1% within %2% seconds after casting a focus spell."
+    params: [ 20, 10 ]
   - name: Augumented Great Fire Wave
-    t1: -6 mana cost
+    t1: 15% critical extra damage, 10% critical chance (not cumulative)
     t2: increased damage
   - name: Augumented Energy Wave
     t1: increased damage
-    t2: covers a larger area
+    t2: increased area
   - name: Augumented Sap Strength
-    t1: -30 mana cost
+    t1: increased area
     t2: increased damage reduction
   - name: Augumented Focus Spells
     t1: increased damage
@@ -154,23 +160,27 @@ conviction:
   - name: Augumented Heal Friend
     t1: -10 mana cost
     t2: increased heal
+    
   - name: Augumented Terra Wave
-    t1: -10 mana cost
-    t2: increased damage
+    t1: increased damage
+    t2: +5% life leech
   - name: Augumented Strong Ice Wave
-    t1: covers a larger area
+    t1: +3% mana leech
     t2: increased damage
+  - name: Augumented Mass Healing
+    t1: increased heal
+    t2: increased area
   - name: Augumented Nature's Embrace
     t1: increased heal
     t2: -10s cooldown
   - template: +%1 magic level
     amount: 1
   - name: Runic Mastery
-    template: "If you use a rune that can be created by your vocation, your magic level is increased by %1."
-    params: [ 5 ]
+    template: "When you use a rune, you have a %1% chance of increasing your magic level by %2% (%3% for runes created by your vocation)."
+    params: [ 25, 10, 20 ]
   - name: Augumented Magic Shield
-    t1: -2s cooldown
-    t2: -4s cooldown (-6s total)
+    t1: enchanced effect
+    t2: -6s cooldown
 
 revelation:
   - name: Gift of Life
@@ -266,40 +276,40 @@ slicesPerCircle:
 
 perks:
   dedication: [
-    3, 5, 3, 4,
-    5, 4, 1, 0, 5, 4, 1, 0,
-    1, 0, 1, 3, 4, 3, 0, 1, 0, 3, 5, 3,
-    7, 3, 6, 0, 7, 3, 5, 1,
+    0, 1, 3, 8,
+    8, 8, 0, 0, 1, 1, 3, 3,
+    3, 3, 3, 8, 8, 8, 0, 0, 0, 1, 1, 1,
+    1, 1, 3, 3, 8, 8, 0, 0,
     2, 2, 2, 2,
   ]
   conviction:
     knight: [
-      2, 0, 3, 1,
-      5, 4, 12, 7, 6, 4, 10, 7,
-      3, 11, 7, 5, 14, 1, 2, 13, 7, 6, 14, 0,
-      13, 6, 4, 6, 11, 5, 4, 5,
+      2, 12, 3, 10,
+      5, 4, 0, 7, 6, 4, 1, 7,
+      13, 11, 7, 5, 14, 1, 11, 13, 7, 6, 14, 0,
+      3, 6, 4, 6, 2, 5, 4, 5,
       9, 10, 8, 12,
     ]
     druid: [
-      2, 0, 3, 1,
-      5, 4, 31, 33, 6, 4, 29, 33,
-      3, 30, 33, 5, 32, 1, 2, 35, 33, 6, 32, 0,
-      35, 6, 4, 6, 30, 5, 4, 5,
-      34, 29, 28, 31, 
+      2, 31, 3, 29,
+      5, 4, 0, 34, 6, 4, 1, 34,
+      32, 30, 34, 5, 33, 1, 30, 29, 34, 6, 33, 0,
+      3, 6, 4, 6, 2, 5, 4, 5,
+      35, 29, 28, 31, 
     ]
     paladin: [
-      2, 0, 3, 1,
-      5, 4, 20, 15, 6, 4, 18, 15,
-      3, 19, 15, 5, 22, 1, 2, 21, 15, 6, 22, 0,
-      21, 6, 4, 6, 19, 5, 4, 5,
-      16, 18, 17, 20,
+      2, 22, 3, 18,
+      5, 4, 0, 15, 6, 4, 1, 15,
+      21, 19, 15, 5, 20, 1, 19, 21, 15, 6, 20, 0,
+      3, 6, 4, 6, 2, 5, 4, 5,
+      16, 18, 17, 22,
     ]
     sorcerer: [
-      2, 0, 3, 1,
-      5, 4, 26, 33, 6, 4, 24, 33,
-      3, 25, 33, 5, 27, 1, 2, 35, 33, 6, 27, 0,
-      35, 6, 4, 6, 25, 5, 4, 5,
-      34, 24, 23, 26,
+      2, 27, 3, 24,
+      5, 4, 0, 34, 6, 4, 1, 34,
+      36, 25, 34, 5, 26, 1, 25, 36, 34, 6, 26, 0,
+      3, 6, 4, 6, 2, 5, 4, 5,
+      23, 24, 35, 27,
     ]
   revelation:
     knight: [ 3, 2, 0, 1 ]
