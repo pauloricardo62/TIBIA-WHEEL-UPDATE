@@ -36,7 +36,7 @@ rm -rf ./assets/skillwheel
 rm -rf ./assets/*.png
 cp ./qresource/res/graphics_resources.rcc/images/background.png ../assets/
 cp ./qresource/res/graphics_resources.rcc/images/background-dark.png ../assets/
-cp ./qresource/res/graphics_resources.rcc/images/skin/button-9grid-idle.png ../assets/
-cp ./qresource/res/graphics_resources.rcc/images/skin/button-9grid-pressed.png ../assets/
+cp ./qresource/res/graphics_resources.rcc/images/skin/classic/button-9grid-idle.png ../assets/
+cp ./qresource/res/graphics_resources.rcc/images/skin/classic/button-9grid-pressed.png ../assets/
 cp ./qresource/res/graphics_resources.rcc/images/widget-borderimage.png ../assets/
 cp -r ./qresource/res/graphics_resources.rcc/images/skillwheel ../assets/
