@@ -207,36 +207,36 @@ revelation:
       - [ 11, 5, 5, 120 ]
       - [ 11, 10, 10, 90 ]
       - [ 11, 15, 15, 60 ]
-  - name: Divine Wrath
+  - name: Divine Grenade
     template: "This spell plants a marker at the feet of your target that explodes after 3 seconds, dealing %1 holy damage. Damage increases with higher spell stages.\nCooldown: %2 seconds\nMana cost: %3"
     tiers:
       - [ '?', 26, 160 ]
       - [ '?', 20, 160 ]
       - [ '?', 14, 160 ]
   - name: Divine Empowerment
-    template: "Every %1th attack creates a field of holy energy around your feet for 5 seconds. As long as you stand in this field, your dealt damage increases by %2."
+    template: "This spell deploys a 3x3 field of holy energy below your feet that lasts 5 seconds. As long as you stand in this field, the damage you deal is increased by %1%.\nCooldown: %2s\nMana cost: %3"
     tiers:
-      - [ 16, 8 ]
-      - [ 14, 10 ]
-      - [ 12, 12 ]
+      - [ 8, 32, 500 ]
+      - [ 10, 28, 500 ]
+      - [ 12, 14, 500 ]
   - name: Avatar of Light
     template: "This spell transforms yourself into a powerful avatar for %1 seconds.\nWhile in this form, you benefit from %2 damage reduction and all your attacks are critical hits with %3 critical extra damage.\nCooldown: %4 minutes"
     tiers:
       - [ 11, 5, 5, 120 ]
       - [ 11, 10, 10, 90 ]
       - [ 11, 15, 15, 60 ]
-  - name: Great Death Beam
-    template: "This beam spell deals death damage. Damage and length increase with higher spell stages.\nCooldown: %1 seconds\nMana cost: %2"
+  - name: Beam Mastery
+    template: "Unlocks a beam spell that deals death damage. Damage and length increase with higher spell stages.\nCooldown: %1 seconds\nMana cost: %2\nFor each target hit by a beam spell (up to 3), the cooldown of all other spells is reduced by %1s and the damage of this spell is increased by %2%."
     tiers:
-      - [ 10, 140 ]
-      - [ 8, 125 ]
-      - [ 6, 110 ]
+      - [ 10, 140, 8, 1 ]
+      - [ 8, 140, 10, 1 ]
+      - [ 6, 140, 12, 1 ]
   - name: Drain Body
     template: "This passive spell adds leeching to other crippling debuffs, with additional %1% mana leech being applied to creatures affected by Expose Weakness and %2% life leech to creatures affected by Sap Strength."
     tiers:
       - [ 1, 3 ]
-      - [ 1.25, 3.75 ]
-      - [ 1.5, 4.5 ]
+      - [ 2, 4 ]
+      - [ 3, 5 ]
   - name: Avatar of Storm
     template: "This spell transforms yourself into a powerful avatar for %1 seconds.\nWhile in this form, you benefit from %2 damage reduction and all your attacks are critical hits with %3 critical extra damage.\nCooldown: %4 minutes"
     tiers:
@@ -250,11 +250,11 @@ revelation:
       - [ 40, 60, 18, 230 ]
       - [ 60, 60, 14, 230 ]
   - name: Blessing of the Grove
-    template: "Your healing is increased by %1% for every 1% of your target's missing hit points."
+    template: "Your healing is increased based on the current hit points of your healing target (%1% when between 30-60% hp, %2% when below 30%)."
     tiers:
-      - [ 0.06 ]
-      - [ 0.09 ]
-      - [ 0.12 ]
+      - [ 4, 10 ]
+      - [ 6, 15 ]
+      - [ 8, 20 ]
   - name: Avatar of Nature
     template: "This spell transforms yourself into a powerful avatar for %1 seconds.\nWhile in this form, you benefit from %2 damage reduction and all your attacks are critical hits with %3 critical extra damage.\nCooldown: %4 minutes"
     tiers:
