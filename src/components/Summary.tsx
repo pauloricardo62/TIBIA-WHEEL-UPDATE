@@ -62,6 +62,7 @@ export const Summary: React.FC = () => {
         { dedication.map(([ key, value ]) => <PerkSummary
             key={`dedication-${key}`}
             type="dedication"
+            vocation={vocation}
             index={+key} value={value}/>)
         }
       </ul>
