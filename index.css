@@ -76,6 +76,11 @@ footer {
   right: 0.5rem;
   bottom: 0.5rem;
   text-align: right;
+  pointer-events: none;
+
+  & a {
+    pointer-events: all;
+  }
 }
 
 input {
