@@ -1,8 +1,6 @@
 # Tibia Wheel of Destiny Planner
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-
-> **⚠️ BETA VERSION, DATA BASED ON WIKI, SECOND-HAND TEST SERVER REPORTS, FORUM POSTS AND VIDEOS FROM 11/09/2022 ⚠️**
+[![License: LGPL v3](https://img.shields.io/badge/License-LGPL_v3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0)
 
 This is a small web-app that allows you to plan your Wheel of Destiny setups.
 
