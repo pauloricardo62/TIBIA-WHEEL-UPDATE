@@ -85,11 +85,10 @@ conviction:
     amount: 1
   - name: Battle Instinct
     template: "Gain +%1 shielding and +%2 sword/axe/club fighting when %3 creatures are on adjacent squares.\nFor each additional creature (up to %4), you get +%1 shielding and +%2 sword/axe/club fighting more."
-    params: [ 8, 1, 5, 8 ]
+    params: [ 6, 1, 5, 8 ]
   - name: Battle Healing
-    template: "For each creature challenged, you will heal yourself for a small amount.\nThis amount doubles if you have less than %1% of your hit points."
-    params: [ 30 ]
-
+    template: "For each creature challenged, you will heal yourself for a small amount.\nThis amount doubles if you have less than %1% of your hit points and triples the the amount if you have less than %2% of your hit points."
+    params: [ 60, 30 ]
   - name: Augumented Fierce Berserk
     t1: -30 mana cost
     t2: increased damage
@@ -112,15 +111,14 @@ conviction:
     template: "The critical extra damage for attacks with a crossbow is increased by %1%. If you attack with a bow, your attacks and spells treat the physical and holy sensitivity as being %2% higher for all enemies you hit."
     params: [ 10, 2 ]
   - name: Positional Tactics
-    template: "Gain +%1 distance fighting while no monster is within 1 square. Otherwise gain +%2 holy and +%2 healing magic level."
-    params: [ 3, 3 ]
+    template: "Gain +%1 distance fighting while no monster is within 1 square. Otherwise gain +%2 holy and +%3 healing magic level."
+    params: [ 3, 3, 3 ]
   - name: Augumented Divine Caldera
     t1: -20 mana cost
     t2: increased damage
   - name: Augumented Swift Foot
     t1: -8s secondary group cooldown, can attack and use spells but with 50% less damage
     t2: -6s cooldown, damage dealt is no longer reduced
-
   - name: Augumented Divine Dazzle
     t1: jumps to +1 target
     t2: +4s duration, -4s cooldown
@@ -129,10 +127,10 @@ conviction:
     t2: increased damage
   - name: Augumented Sharpshooter
     t1: enables casting of support spells and -8s secondary group cooldown
-    t2: -6s cooldown, distance skill increased to 45%
+    t2: -6s cooldown, distance skill increased from 40% to 45%
   - name: Focus Mastery
-    template: "Increases the damage of your next damage spell by %1% within %2% seconds after casting a focus spell."
-    params: [ 20, 10 ]
+    template: "Increases the damage of your next damage spell by %1% within %2 seconds after casting a focus spell."
+    params: [ 25, 11 ]
   - name: Augumented Great Fire Wave
     t1: 15% critical extra damage, 10% critical chance (not cumulative)
     t2: increased damage
@@ -151,7 +149,6 @@ conviction:
   - name: Augumented Heal Friend
     t1: -10 mana cost
     t2: increased heal
-    
   - name: Augumented Terra Wave
     t1: increased damage
     t2: +5% life leech
