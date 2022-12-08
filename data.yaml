@@ -89,19 +89,19 @@ conviction:
   - name: Battle Healing
     template: "For each creature challenged, you will heal yourself for a small amount.\nThis amount doubles if you have less than %1% of your hit points and triples the the amount if you have less than %2% of your hit points."
     params: [ 60, 30 ]
-  - name: Augumented Fierce Berserk
+  - name: Augmented Fierce Berserk
     t1: -30 mana cost
     t2: increased damage
-  - name: Augumented Intense Wound Cleansing
+  - name: Augmented Intense Wound Cleansing
     t1: increased healing
     t2: "-300s cooldown"
-  - name: Augumented Front Sweep
+  - name: Augmented Front Sweep
     t1: +5% life leech
     t2: increased damage
-  - name: Augumented Groundshaker
+  - name: Augmented Groundshaker
     t1: increased damage
     t2: "-2s cooldown"
-  - name: Augumented Chivalrous Challenge
+  - name: Augmented Chivalrous Challenge
     t1: -20 mana cost
     t2: jumps to 1 additional target
   - name: Distance Fighting
@@ -113,52 +113,52 @@ conviction:
   - name: Positional Tactics
     template: "Gain +%1 distance fighting while no monster is within 1 square. Otherwise gain +%2 holy and +%3 healing magic level."
     params: [ 3, 3, 3 ]
-  - name: Augumented Divine Caldera
+  - name: Augmented Divine Caldera
     t1: -20 mana cost
     t2: increased damage
-  - name: Augumented Swift Foot
+  - name: Augmented Swift Foot
     t1: -8s secondary group cooldown, can attack and use spells but with 50% less damage
     t2: -6s cooldown, damage dealt is no longer reduced
-  - name: Augumented Divine Dazzle
+  - name: Augmented Divine Dazzle
     t1: jumps to +1 target
     t2: +4s duration, -4s cooldown
-  - name: Augumented Strong Ethereal Spear
+  - name: Augmented Strong Ethereal Spear
     t1: -2s cooldown
     t2: increased damage
-  - name: Augumented Sharpshooter
+  - name: Augmented Sharpshooter
     t1: enables casting of support spells and -8s secondary group cooldown
     t2: -6s cooldown, distance skill increased from 40% to 45%
   - name: Focus Mastery
     template: "Increases the damage of your next damage spell by %1% within %2 seconds after casting a focus spell."
     params: [ 25, 11 ]
-  - name: Augumented Great Fire Wave
+  - name: Augmented Great Fire Wave
     t1: 15% critical extra damage, 10% critical chance (not cumulative)
     t2: increased damage
-  - name: Augumented Energy Wave
+  - name: Augmented Energy Wave
     t1: increased damage
     t2: increased area
-  - name: Augumented Sap Strength
+  - name: Augmented Sap Strength
     t1: increased area
     t2: increased damage reduction
-  - name: Augumented Focus Spells
+  - name: Augmented Focus Spells
     t1: increased damage
     t2: -4s cooldown
   - name: Healing Link
     template: "If you heal someone with Nature's Embrace or Heal Friend, you also heal yourself for %1% of the applied healing."
     params: [ 10 ]
-  - name: Augumented Heal Friend
+  - name: Augmented Heal Friend
     t1: -10 mana cost
     t2: increased heal
-  - name: Augumented Terra Wave
+  - name: Augmented Terra Wave
     t1: increased damage
     t2: +5% life leech
-  - name: Augumented Strong Ice Wave
+  - name: Augmented Strong Ice Wave
     t1: +3% mana leech
     t2: increased damage
-  - name: Augumented Mass Healing
+  - name: Augmented Mass Healing
     t1: increased heal
     t2: increased area
-  - name: Augumented Nature's Embrace
+  - name: Augmented Nature's Embrace
     t1: increased heal
     t2: -10s cooldown
   - template: +%1 magic level
@@ -166,7 +166,7 @@ conviction:
   - name: Runic Mastery
     template: "When you use a rune, you have a %1% chance of increasing your magic level by %2% (%3% for runes created by your vocation)."
     params: [ 25, 10, 20 ]
-  - name: Augumented Magic Shield
+  - name: Augmented Magic Shield
     t1: enchanced effect
     t2: -6s cooldown
 
