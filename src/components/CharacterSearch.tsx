@@ -46,7 +46,7 @@ export const CharacterSearch: React.FC = () => {
     const json = await res.json();
     const { character } = json.characters;
     
-    if (character.name !== search) {
+    if (character.name.toLowerCase() !== search.toLowerCase()) {
       setError(`Character "${search}" not found!`);
       return;
     }
