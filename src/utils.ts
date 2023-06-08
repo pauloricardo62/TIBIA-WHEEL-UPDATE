@@ -172,6 +172,90 @@ export function perkIsSpecial(perk: ConvictionPerk): perk is ConvictionPerkSpeci
   return perk.hasOwnProperty('params');
 }
 
+const CIP_INDEX_MAP: Record<number, number> = {
+  34: 0,
+  35: 1,
+  29: 2,
+  30: 3,
+  20: 4,
+  21: 5,
+  28: 6,
+  19: 7,
+  9: 8,
+  10: 9,
+  22: 10,
+  31: 11,
+  18: 12,
+  8: 13,
+  2: 14,
+  3: 15,
+  11: 16,
+  23: 17,
+  17: 18,
+  7: 19,
+  1: 20,
+  0: 21,
+  4: 22,
+  12: 23,
+  27: 24,
+  16: 25,
+  6: 26,
+  5: 27,
+  13: 28,
+  24: 29,
+  15: 30,
+  14: 31,
+  33: 32,
+  26: 33,
+  25: 34,
+  32: 35,
+}
+const INDEX_CIP_MAP: Record<number, number> = Object.entries(CIP_INDEX_MAP)
+.reduce((res, [ k, v ]) => ({ ...res, [v]: k }), {});
+
+const CIP_VOCATION_MAP: Record<Vocation, string> = {
+  knight: 'EK',
+  druid: 'ED',
+  paladin: 'RP',
+  sorcerer: 'MS',
+};
+const VOCATION_CIP_MAP: Record<string, Vocation> = Object.entries(CIP_VOCATION_MAP)
+  .reduce((res, [ k, v ]) => ({ ...res, [v]: k }), {});
+
+export function contextToCip(context: DataContext) {
+  const buf = new ArrayBuffer(36);
+  const byteView = new Uint8Array(buf);
+
+  Object.entries(context.perks).forEach(([ k, v ]) => {
+    byteView[CIP_INDEX_MAP[+k]] = v;
+  });
+
+  const output = base64js.fromByteArray(byteView);
+  return `${CIP_VOCATION_MAP[context.vocation]}${output}`;
+}
+
+export function cipToContext(input: string): DataContext {
+  const vocation = VOCATION_CIP_MAP[input.slice(0, 2)];
+  const data = new Uint8Array(base64js.toByteArray(input.slice(2)));
+
+  const ret: DataContext = {
+    level: 50,
+    vocation,
+    perks: {},
+  };
+
+  for (let i = 0; i < 36; i++) {
+    ret.perks[INDEX_CIP_MAP[i]] = data[i];
+    ret.level += data[i];
+  }
+
+  return ret;
+}
+
+export function isCipCode(input: string): boolean {
+  return input.length === 50 && Object.values(CIP_VOCATION_MAP).includes(input.slice(0, 2));
+}
+
 interface DataContext {
   level: number;
   vocation: Vocation;

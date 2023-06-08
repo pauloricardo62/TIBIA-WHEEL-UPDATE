@@ -15,8 +15,8 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import React, { useEffect, useState } from 'react';
-import { binaryToContext, canReducePerk, contextToBinary, createEmptyPerks, iconCircle, levelForRevelation, perkAvailable, sum } from './utils';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { binaryToContext, canReducePerk, cipToContext, contextToBinary, createEmptyPerks, iconCircle, isCipCode, levelForRevelation, perkAvailable, sum } from './utils';
 import data from '../data.yaml';
 
 export interface Context {
@@ -58,12 +58,24 @@ interface Props {
   onChange?: () => void;
 }
 
-export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => {
-  let saved: any = {};
+function parseHash(): Partial<Context> {
   try {
-    saved = binaryToContext(location.hash.slice(1));
+    const code = location.hash.slice(1);
+    if (isCipCode(code)) {
+      const saved = cipToContext(code);
+      location.hash = contextToBinary(saved);
+      return saved;
+    } else {
+      return binaryToContext(code);
+    }
   } catch (e) {}
 
+  return {};
+}
+
+export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => {
+  const saved = parseHash();
+  const isUpdating = useRef(false);
   const [ level, setLevel ] = useState<Context['level']>(saved.level ?? 0);
   const [ vocation, setVocation ] = useState<Context['vocation']>(saved.vocation ?? 'knight');
   const [ perks, setPerks ] = useState<Context['perks']>(saved.perks ?? createEmptyPerks());
@@ -73,9 +85,28 @@ export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => 
   const pointsLeft = Math.max(0, pointsMax - sum(Object.values(perks)));
   const revelation = new Array(4).fill(0).map((_, i) => levelForRevelation(perks, i));
 
-  useEffect(() => {
-    location.hash = contextToBinary({ level, vocation, perks });
+  const onHashChange = useCallback(() => {
+    if (isUpdating.current) {
+      return;
+    }
+
+    const newState = parseHash();
+    setLevel(newState.level ?? level);
+    setVocation(newState.vocation ?? vocation);
+    setPerks(newState.perks ?? perks);
   }, [ level, vocation, perks ]);
+
+  useEffect(() => {
+    isUpdating.current = true;
+    location.hash = contextToBinary({ level, vocation, perks });
+    isUpdating.current = false;
+  }, [ level, vocation, perks ]);
+
+  useEffect(() => {
+    window.addEventListener('hashchange', onHashChange);
+
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   return <RootContext.Provider value={{
     level,

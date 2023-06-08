@@ -23,6 +23,7 @@ import { Wheel } from './components/Wheel';
 import { VocationSelector } from './components/VocationSelector';
 import { Summary } from './components/Summary';
 import { Widget } from './components/Widget';
+import { ClientCode } from './components/ClientCode';
 
 export const App: React.FC = () => {
   return <>
@@ -31,6 +32,7 @@ export const App: React.FC = () => {
         <Widget>
           <CharacterSearch />
           <VocationSelector />
+          <ClientCode />
         </Widget>
         <Summary />
     </RootContextProvider>
