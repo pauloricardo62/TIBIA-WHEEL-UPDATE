@@ -27,6 +27,8 @@ const VOCATION_MAP: Record<string, Vocation> = {
   'Paladin': 'paladin',
   'Master Sorcerer': 'sorcerer',
   'Sorcerer': 'sorcerer',
+  'Exalted Monk': 'monk',
+  'Monk': 'monk'
 };
 
 export const CharacterSearch: React.FC = () => {
@@ -42,11 +44,11 @@ export const CharacterSearch: React.FC = () => {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const res = await fetch(`https://api.tibiadata.com/v3/character/${encodeURIComponent(search)}`);
+    const res = await fetch(`https://api.tibiadata.com/v4/character/${encodeURIComponent(search)}`);
     const json = await res.json();
-    const { character } = json.characters;
-    
-    if (character.name.toLowerCase() !== search.toLowerCase()) {
+    const character = json?.character?.character;
+
+    if (!character || character.name?.toLowerCase() !== search.toLowerCase()) {
       setError(`Character "${search}" not found!`);
       return;
     }

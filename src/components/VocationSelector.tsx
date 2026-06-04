@@ -21,7 +21,7 @@ import { RootContext } from '../context';
 
 import styles from './VocationSelector.module.css';
 
-const VOCATIONS: Vocation[] = [ 'knight', 'druid', 'paladin', 'sorcerer' ]
+const VOCATIONS: Vocation[] = [ 'knight', 'druid', 'paladin', 'sorcerer', 'monk']
 
 export const VocationSelector: React.FC = () => {
   const { vocation, setVocation, level, setLevel } = useContext(RootContext);

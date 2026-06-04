@@ -218,6 +218,7 @@ const CIP_VOCATION_MAP: Record<Vocation, string> = {
   druid: 'ED',
   paladin: 'RP',
   sorcerer: 'MS',
+  monk: 'EM'
 };
 const VOCATION_CIP_MAP: Record<string, Vocation> = Object.entries(CIP_VOCATION_MAP)
   .reduce((res, [ k, v ]) => ({ ...res, [v]: k }), {});
@@ -262,7 +263,7 @@ interface DataContext {
   perks: Record<number, number>;
 }
 
-const VOCATIONS: Vocation[] = [ 'knight', 'druid', 'paladin', 'sorcerer' ];
+const VOCATIONS: Vocation[] = [ 'knight', 'druid', 'paladin', 'sorcerer', 'monk' ];
 // http://localhost:1234/#eJzrEGYAAiMGMPBmQIAUKD0NRJxgAAAyYALb
 export function contextToBinary(context: DataContext) {
   const buf = new ArrayBuffer(39);

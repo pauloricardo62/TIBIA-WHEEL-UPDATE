@@ -13,6 +13,7 @@ dedication:
       paladin: [ 2 ]
       druid: [ 1 ]
       sorcerer: [ 1 ]
+      monk: [ 2 ]
   - name: mana
     icon: 1
     template: +%1 MP
@@ -21,6 +22,7 @@ dedication:
       paladin: [ 3 ]
       druid: [ 6 ]
       sorcerer: [ 6 ]
+      monk: [ 2 ]
   - name: hp_mana
     icon: 2
     template: +%1/+%2 HP/MP
@@ -29,6 +31,7 @@ dedication:
       paladin: [ 2, 3 ]
       druid: [ 1, 6 ]
       sorcerer: [ 1, 6 ]
+      monk: [ 2, 2 ]
   - name: capacity
     icon: 3
     template: +%1 Capacity
@@ -37,6 +40,7 @@ dedication:
       paladin: [ 4 ]
       druid: [ 2 ]
       sorcerer: [ 2 ]
+      monk: [ 5 ]
   - name: hp_regen_boost_chance
     icon: 4
     template: +%1% HP regen burst chance
@@ -169,6 +173,46 @@ conviction:
   - name: Augmented Magic Shield
     t1: enchanced effect
     t2: -6s cooldown
+  # --- Monk additions (index 37+). Icons come from the 2026 client sheet
+  #     columns that were appended after the original 37 (0-36 unchanged). ---
+  # Monk icon columns VERIFIED against tibiawiki.com.br via RMSE pixel-match
+  # (Augmented_*.gif vs each sheet column). 37-40 = generic skill-arrows (NOT Monk).
+  - name: Vessel Resonance (Top Left)     # 37
+    template: "Gain a bonus if a socketed gem's size matches the vessel."
+    params: [ ]
+  - name: Vessel Resonance (Top Right)    # 38
+    template: "Gain a bonus if a socketed gem's size matches the vessel."
+    params: [ ]
+  - name: Vessel Resonance (Bottom Left)  # 39
+    template: "Gain a bonus if a socketed gem's size matches the vessel."
+    params: [ ]
+  - name: Vessel Resonance (Bottom Right) # 40
+    template: "Gain a bonus if a socketed gem's size matches the vessel."
+    params: [ ]
+  - name: Sanctuary                 # 41
+    template: "Consuming Harmony creates a field for 5 seconds that increases your damage and healing done by %2% per Harmony consumed."
+    params: [ 5, 2 ]
+  - name: Guiding Presence          # 42
+    template: "Creates an aura that shares your Mantra effect with nearby party members."
+    params: [ 50 ]
+  - name: Fist Fighting             # 43 (fist icon)
+    template: +%1 fist fighting
+    amount: 1
+  - name: Augmented Sweeping Takedown # 44
+    t1: +3% mana leech
+    t2: 25% critical extra damage
+  - name: Augmented Mass Spirit Mend # 45
+    t1: increased healing
+    t2: increased area
+  - name: Augmented Mystic Repulse  # 46
+    t1: "-4s cooldown"
+    t2: increased damage 15%
+  - name: Augmented Chained Penance # 47
+    t1: increased damage 5%
+    t2: jumps to +1 additional target
+  - name: Augmented Flurry of Blows # 48
+    t1: +5% life leech
+    t2: increased base damage 8%
 
 revelation:
   - name: Gift of Life
@@ -249,6 +293,25 @@ revelation:
       - [ 15, 5, 5, 120 ]
       - [ 15, 10, 10, 90 ]
       - [ 15, 15, 15, 60 ]
+  # --- Monk revelation perks (index 13-15; icons appended in the 2026 large sheet) ---
+  - name: Spiritual Outburst       # 13
+    template: "This spell consumes your Harmony to unleash a massive attack chaining to up to 7 enemies.\nAt full Harmony it repeats after 1 second, dealing %1% of the original damage.\nCooldown: %2 seconds\nMana cost: %3"
+    tiers:
+      - [ 37.5, 24, 425 ]
+      - [ 50, 20, 425 ]
+      - [ 62.5, 16, 425 ]
+  - name: Ascetic                  # 14 (RMSE pixel-match: perfect)
+    template: "Passive: increases your Harmony bonus by %1% and your auto attacks deal %2% of your Mantra as bonus damage."
+    tiers:
+      - [ 1, 100 ]
+      - [ 2, 200 ]
+      - [ 3, 300 ]
+  - name: Avatar of Balance        # 15
+    template: "This spell transforms yourself into a powerful avatar for %1 seconds.\nWhile in this form, you benefit from %2 damage reduction and all your attacks are critical hits with %3 critical extra damage.\nCooldown: %4 minutes"
+    tiers:
+      - [ 15, 5, 5, 120 ]
+      - [ 15, 10, 10, 90 ]
+      - [ 15, 15, 15, 60 ]
 pointsPerCircle:
   - 50
   - 75
@@ -271,36 +334,47 @@ perks:
     2, 2, 2, 2,
   ]
   conviction:
+    # Layouts below mapped slot-by-slot from the official tibia.com planner via wheel-mapper.html.
     knight: [
-      2, 12, 3, 10,
-      7, 4, 0, 5, 7, 4, 1, 6,
-      13, 11, 5, 7, 14, 1, 11, 13, 6, 7, 14, 0,
-      6, 3, 6, 4, 5, 2, 5, 4,
+      40, 12, 37, 10,
+      7, 5, 39, 5, 7, 6, 38, 6,
+      13, 11, 40, 7, 14, 39, 11, 13, 37, 7, 14, 38,
+      40, 6, 39, 6, 37, 5, 38, 5,
       9, 10, 8, 12,
     ]
     druid: [
-      2, 31, 3, 29,
-      34, 4, 0, 5, 34, 4, 1, 6,
-      32, 30, 5, 34, 33, 1, 30, 32, 6, 34, 33, 0,
-      6, 3, 6, 4, 5, 2, 5, 4,
-      35, 29, 28, 31, 
+      40, 31, 37, 29,
+      34, 5, 39, 5, 34, 6, 38, 6,
+      32, 30, 40, 34, 33, 39, 30, 32, 37, 34, 33, 38,
+      40, 6, 39, 6, 37, 5, 38, 6,
+      35, 29, 28, 31,
     ]
     paladin: [
-      2, 22, 3, 18,
-      15, 4, 0, 5, 15, 4, 1, 6,
-      21, 19, 5, 15, 20, 1, 19, 21, 6, 15, 20, 0,
-      6, 3, 6, 4, 5, 2, 5, 4,
+      40, 22, 37, 18,
+      15, 5, 39, 5, 15, 6, 38, 6,
+      21, 19, 40, 15, 20, 39, 19, 21, 37, 15, 20, 38,
+      40, 6, 39, 6, 37, 5, 38, 5,
       16, 18, 17, 22,
     ]
     sorcerer: [
-      2, 27, 3, 24,
-      34, 4, 0, 5, 34, 4, 1, 6,
-      36, 25, 5, 34, 26, 1, 25, 36, 6, 34, 26, 0,
-      6, 3, 6, 4, 5, 2, 5, 4,
+      40, 27, 37, 24,
+      34, 5, 39, 5, 34, 6, 38, 6,
+      36, 25, 40, 34, 26, 39, 25, 36, 37, 34, 26, 38,
+      40, 6, 39, 6, 37, 5, 38, 5,
       23, 24, 35, 27,
+    ]
+    # Monk layout mapped slot-by-slot from the official tibia.com planner via
+    # monk-mapper.html. Icons verified vs tibiawiki/SkillwheelStringsJsonLibrary.
+    monk: [
+      40, 47, 37, 44,
+      43, 5, 39, 5, 43, 6, 38, 6,
+      45, 48, 40, 43, 46, 39, 48, 45, 37, 43, 46, 38,
+      40, 6, 39, 6, 37, 5, 38, 5,
+      41, 44, 42, 47,
     ]
   revelation:
     knight: [ 3, 2, 0, 1 ]
     druid: [ 12, 10, 0, 11 ]
     paladin: [ 6, 5, 0 , 4 ]
     sorcerer: [ 9, 8, 0, 7 ]
+    monk: [ 15, 14, 0, 13 ]

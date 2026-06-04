@@ -97,6 +97,7 @@ export const WheelSlice: React.FC<Props> = ({ index }) => {
           <use xlinkHref={`#hover-${index}`}/>
         </clipPath>
       </defs>
+      { !isAvailable && <title>Locked — complete neighboring perk to unlock</title> }
     <path className={styles.outer} d={outer}/>
     <path className={styles.inner} d={inner}/>
     <path

@@ -15,7 +15,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-declare type Vocation = 'knight' | 'paladin' | 'sorcerer' | 'druid';
+declare type Vocation = 'knight' | 'paladin' | 'sorcerer' | 'druid' | 'monk';
 
 interface IconPos {
   x: number;
@@ -92,4 +92,14 @@ declare module '*.module.css' {
 declare module '*.png?as=webp' {
   const img: string;
   export default img;
+}
+
+declare module '*.png' {
+  const img: string;
+  export default img;
+}
+
+declare module 'url:*' {
+  const url: string;
+  export default url;
 }

@@ -137,7 +137,7 @@ export const RootContextProvider: React.FC<Props> = ({ children, onChange }) => 
         const circle = iconCircle(id);
         const maxPoints = data.pointsPerCircle[circle];
 
-        if (value < current && !canReducePerk(perks, id) || !perkAvailable(currentPerks, id)) {
+        if ((value < current && !canReducePerk(perks, id)) || (value > current && !perkAvailable(currentPerks, id))) {
           return currentPerks;
         }
 
